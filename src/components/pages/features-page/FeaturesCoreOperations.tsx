@@ -1,0 +1,80 @@
+"use client";
+import React from "react";
+import FeatureMainCard from "./FeatureMainCard";
+import MainHeading from "../typography/MainHeading";
+import Paragraph from "../typography/Paragraph";
+
+import { CORE_OPERATIONS_DATA } from "@/constant/featuresPageData";
+
+const { features, heading, paragraph } = CORE_OPERATIONS_DATA;
+
+const layoutClasses = [
+  // First card - 8 columns (full height)
+  {
+    className: "col-span-12 xl:col-span-8 xl:row-span-2",
+    mediaClassName: "h-[220px] lg:h-[330px] xl:h-[320px]",
+    paddingClass: "px-[24px]",
+    heightClass: "h-fit",
+  },
+  
+  // Second card - 4 columns (shorter height)
+  {
+    className: "col-span-12 md:col-span-6 xl:col-span-4 xl:row-span-1",
+    mediaClassName: "h-[220px] lg:h-[330px] xl:h-[194px]",
+    paddingClass: "ps-[24px] pe-0",
+    heightClass: "xl:h-fit",
+  },
+
+  // Third card - 4 columns (same height as first card)
+  {
+    className: "col-span-12 md:col-span-6 xl:col-span-4 xl:col-start-1 xl:row-start-3 xl:row-span-1",
+    mediaClassName: "h-[220px] lg:h-[330px] xl:h-[204px]",
+    heightClass: "xl:h-fit",
+  },
+
+  // Fourth card - 4 columns (same height as first card)
+  {
+    className: "col-span-12 md:col-span-6 xl:col-span-4 xl:col-start-5 xl:row-start-3 xl:row-span-1",
+    mediaClassName: "h-[220px] lg:h-[330px] xl:h-[204px]",
+    heightClass: "xl:h-fit",
+  },
+
+  // Fifth card - 4 columns (tallest height)
+  {
+    className: "col-span-12 md:col-span-6 xl:col-span-4 xl:col-start-9 xl:row-start-2 xl:row-span-2",
+    mediaClassName: "h-[220px] lg:h-[330px] xl:h-[330px] xl:scale-100",
+    paddingClass: "px-[24px] pt-4 xl:ps-[24px] pe-0",
+    heightClass: "xl:h-fit",
+  },
+];
+
+const defaultLayout = {
+  className: "col-span-12 md:col-span-6 xl:col-span-4",
+  mediaClassName: "h-[220px] lg:h-[330px] xl:h-[204px]",
+  heightClass: "xl:h-fit",
+};
+
+const FeaturesCoreOperations: React.FC = () => {
+  return (
+    <section className="wrapper features-core-opretions">
+      <div className="flex flex-col items-start justify-center mt-28 md:mt-40 lg:mt-20 ">
+        <MainHeading className="lg:max-w-4xl xl:mb-10 lg:mb-6 mb-5">
+          {heading}
+        </MainHeading>
+        <Paragraph className="w-full max-w-[978px]">
+          {paragraph}
+        </Paragraph>
+      </div>
+
+      {/* Cards */}
+      <div className="grid grid-cols-12 items-stretch xl:items-start gap-6 lg:mt-10 mt-10 xl:grid-rows-[auto_auto_auto]">
+        {features.map((feature, i) => {
+          const layout = layoutClasses[i] || defaultLayout;
+          return <FeatureMainCard key={i} {...feature} {...layout} />;
+        })}
+      </div>
+    </section>
+  );
+};
+
+export default FeaturesCoreOperations;
